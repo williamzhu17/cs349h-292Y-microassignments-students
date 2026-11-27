@@ -91,33 +91,37 @@ Next, we implement a modified version of the frequency-domain oscillator-based c
 
 Q1. Enable `EXERCISE=1` -- this disconnects the input oscillator "A" from the network. What happens to the frequency of the core oscillators when this happens?
 
+When we disconnect the input oscillator from the network, the two core ones eventually converge in frequency. 
 
 ---
 
 Q2. In Exercise 1, do the oscillators that synchronize in frequency also take on the same phase?
 
+Yes. The two core oscillators that synchronize in frequency also end up taking on the same phase. 
 
 ---
 
 Q3. Enable `EXERCISE=2` -- this sets the frequency of oscillator "A" to a medium frequency (5.8) and reconnects input oscillator "A" to the system. What happens to the oscillator network? Which oscillators synchronize in frequency? Which oscillators synchronize in phase? 
 
+When oscillator A is reconnected to the system, all thre oscillators end up synchronizing in frequency. Further, all three oscillators also synchronize in phase. 
 
 ----
 
 Q4. Enable `EXERCISE=3` -- this sets the frequency of oscillator "A" to a low frequency (1.0) and reconnects oscillator "A". What happens to the oscillator network? Which oscillators synchronize in frequency? Which oscillators synchronize in phase?
 
+In this setup, the two core oscillators end up synchronizing in frequency and phase. However, the input oscillator A does not end up synchronizing with them and has a different phase and frequency. 
+
 ----
 
 Q5. Enable `EXERCISE=4` -- this sets the frequency of oscillator "A" to a high frequency (11.0). Again what happens?
 
+Again, like in the previous setup, the two core oscillators synchronize in frequency and phase while the input oscillator "A" does not synchronize. 
 
 ----
 
 Q6. Enable `EXERCISE=5` - -this sets the frequency of oscillator "A" to a low frequency that is closer to 5.6-5.8. What is the synchronization behavior you observe?
 
-
-
-
+In this case, I see that the frequency of all three oscillators do converge. However, the phase is still slightly off. The two core oscillators converge with one another on phase, but the input oscillator A still has a slight offset from them. 
 
 ### Part D: Grade Optimization with Integer Linear Programming [6 pts]
 
