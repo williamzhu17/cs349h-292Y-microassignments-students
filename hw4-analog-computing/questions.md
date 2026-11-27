@@ -129,6 +129,8 @@ Next we will use integer linear programming to optimize your grace days to maxim
 
 Q1. What are the variables in this constraint problem? Are they integer or real variables? [1 pt]
 
+The variables in this constraint problem is the number of grace days allotted to each assignment. These are integer variables. 
+
 ---
 
 Q2. Fill in the constraints / update the necessary expressions and run the solver. Don't worry about handling the fact that we can't apply grace days to the final proposal deadline. What's the optimal assignment of grace days for the example grade report? What grade is achieved? [5 pts]
