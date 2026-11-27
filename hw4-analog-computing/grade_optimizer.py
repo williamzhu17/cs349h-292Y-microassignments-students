@@ -27,23 +27,23 @@ def grade_optimizer(assignInfo):
         asgnGraceDays = pulp.LpVariable(f"grace{assign}",lowBound=0, cat="Integer")
 
         # FIXME: modify this assignment to compute the assignment grade with the grace days applied
-        assignmentGrade = (stats["grade"] - latePenalty*(stats["daysLate"]))
+        assignmentGrade = (stats["grade"] - latePenalty*(stats["daysLate"] - asgnGraceDays))
 
         # FIXME: add a constraint that ensures the assigned number of grace days is less than or equal to the days late
-        gradeMax.addConstraint(1 < 0)
+        gradeMax.addConstraint(asgnGraceDays <= stats["daysLate"])
 
         # FIXME: add a constraint that ensures the assignment grade is greater than zero
-        gradeMax.addConstraint(1 < 0)
+        gradeMax.addConstraint(assignmentGrade >= 0)
 
         # FIXME: these expressions update the total grade and the total number of grace days
         totalGrade += assignmentGrade*stats["totalGrade"]
         totalGraceDays +=asgnGraceDays 
 
     # FIXME: Add the following constraint: the total number of grace days must be less than or equal to three
-    gradeMax.addConstraint(1 < 0)
+    gradeMax.addConstraint(totalGraceDays <= 3)
 
     #  FIXME: set the expression to maximize 
-    gradeMax.setObjective(0)
+    gradeMax.setObjective(totalGrade)
 
     gradeMax.solve()
     #reports the optimizer status

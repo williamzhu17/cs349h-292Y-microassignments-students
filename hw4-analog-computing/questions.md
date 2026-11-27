@@ -135,7 +135,4 @@ The variables in this constraint problem is the number of grace days allotted to
 
 Q2. Fill in the constraints / update the necessary expressions and run the solver. Don't worry about handling the fact that we can't apply grace days to the final proposal deadline. What's the optimal assignment of grace days for the example grade report? What grade is achieved? [5 pts]
 
-
-
-
-
+The optimal assignment of grace days for the example grade report was to give 2 grace days to the survey and 1 grace day to the final. With this assignment, the optimal grade was around 0.893. 
