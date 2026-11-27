@@ -8,40 +8,42 @@ MNIST dataset. The image is saved to `cnn_input.png`, and an animation of the CN
 
 Q1. Try the CNN with the A1, B1, and z1 parameters on the input image. What does the CNN do with the current parameter configuration? Does the result appear instantaneously?
 
- 
+ THE CNN does some type edge detection on the input image. The results do not appear instantaneously since it relies on time to settle down. 
+
 ----
 
 Q2. Currently the cells initial values are all set to zero. How does the behavior change if they are randomly instantiated to a value between 0-0.1?
 
+If they are randomly instantiated to a value between 0 and 0.1, this will result in taking a longer time to reach the saturated final result. By shifting up the value up from 0, which is between +1 and -1, this will result in taking more time to settle down to values. 
 
 ----
 
 Q3. Next, enable `EXERCISE=2` this introduces 20% relative mismatch into the parameters. What happens when all three are perturbed -- do you still get the same result? Which of these parameters has the most significant impact when perturbed?
 
-
-
+When all three a perturbed, the result looks different. Instead of the edges only being white, we have other parts of the image being white as well. The parameter with the most significant impact when perturbed is B. I ran three trials with only one of the parameters perturbed. On the trial that I ran with B perturbed, it was different from the original run. All of the others were about the same. 
 
 ---
 
 Q4. Now, enable `EXERCISE=3` which uses a different set of parameters A2, B2, and z2. What does this parameterization of the CNN do?
 
+For EXERCISE=3, it still does edge detection. The ending gif ends up similar to exercise 1. However, in this case CNN, we are using adjacent cell inputs rather than only the cell input itself. 
 
 ---
 
+Q5. Now enable `EXERCISE=4` which introduces 20% relative mismatch to the parameters. What happens when all three are perturbed? How does this compare to when the template parameters A1, B1, z1 were mismatched.
 
-Q5. Now enable `EXERCISE=4` which introduces 20% relative mismatch to the parameters. What happens when all three are perturbed? How does this compare to 
-when the template parameters A1, B1, z1 were mismatched.
-
+When the three are perturbed, it seems that the output is still the same as the output in exercise 3. This is different to when the template parameters A1, B1, z1 were mismatched, as when those were perturbed, there was an output mismatch. 
 
 ---
-
 
 Q6. Currently the CNN uses the clip function for saturation. What happens if your nonlinearity is imperfect, and actually implements a sigmoid? What happens? Do this by changing the `clip` function invocations to sigmoid function invocations and then rerunning some experiments. Make sure the sigmoid is properly centered so it performs the same operation as the clip function, but with smoother edges. 
 
+When the nonlinearity is imperfect, I find that it takes a lot longer for the result to settle down. As a result, at the end of our simulations, we see more non black/white pixels and more inbetween pixels. 
 
 ---
 Q7. Multiply the right-hand side of the differential equation by 10. This can be done by modifying the diffeqs function. What happens to the system? 
 
+By multiplying the right-hand side of the diffeq, the output converges much faster. It starts find its way to its equilibrium significantly faster than prior runs. 
 
 ### Part B: Phase-Domain Oscillator-Based Computing [1pt/question]
 
