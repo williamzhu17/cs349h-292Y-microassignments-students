@@ -47,33 +47,43 @@ By multiplying the right-hand side of the diffeq, the output converges much fast
 
 ### Part B: Phase-Domain Oscillator-Based Computing [1pt/question]
 
+We will next play with oscillator-based computing. I have written the code necessary to simulate the oscillator-based computing paradigm. The simulator will generate the time-series plots of the phase over time, the frequency over time, and an animation of the oscillators in the `images-obc` directory.
 
-We will next play with oscillator-based computing. I have written the code necessary to simulate the oscillator-based computing paradigm. The simulator
-will generate the time-series plots of the phase over time, the frequency over time, and an animation of the oscillators in the `images-obc` directory.
-
-We will first experiment with oscillators that have the same natural frequency, but start off with random phases. The experimental setup is in the 
-`simple_osc_phaseonly` function. The natural frequency of the oscillators is 1 khz or 1000 hz, and the phase is randomly instantiated to be between 0 and 2\pi. You can change the exercise you're doing by setting the `EXERCISE` variable.
+We will first experiment with oscillators that have the same natural frequency, but start off with random phases. The experimental setup is in the `simple_osc_phaseonly` function. The natural frequency of the oscillators is 1 khz or 1000 hz, and the phase is randomly instantiated to be between 0 and 2\pi. You can change the exercise you're doing by setting the `EXERCISE` variable.
 
 Q1. Run the function unmodified -- this will simulate a set of free-running oscillators. How do the phase and the frequency change over time? Do the oscillators synchronize? Does the phase ever stop changing? How do frequency and phase relate?
 
+The frequence remains the exact same over time. The phase, on the other hand, goes up, falls back down, and continues to go back up. This is because the phase keeps going up and the way it is plotted is a mod of 2pi. The oscillators do not synchronize. 
+
+The phase does not stop changing. Frequency is the derivative of the phase change. Since frequency is constant, the phase changes in a constant manner. 
 
 ---
 
 Q1b. How do frequency and phase relate? How does frequency relate to the slope of the phase trajectories?
 
+The frequency is the derivative of the phase change. As a result, since frequency is constant, the phase slope is a constant upward without any changes in slope. 
+
 -----
 
 Q2. Enable `EXERCISE=2`, which couples all the oscillators together. What happens to the frequency as the system evolves? What happens to the phase as the system evolves? How can you tell when the frequency is synchronized (look at `freq.png`), how can you tell when phase is synchronized (look at `phase.png`).
 
+The frequency of the oscillators together starts to converge to a value as the system evolves. However, although it converges closer to this value, each oscillators frequency oscillates around this frequency value at the same frequency. 
+
+The phase of the oscillators together start to match as well. As time goes on, the phase of all of the oscillators match each one exactly. 
+
+I can tell when the frequency is synchronized when the freq.png shoes each oscillator's frequency at the same value. I can also tell that the phase is synchronized when the lines in the phase.png all line up correctly. 
 
 ----
 
 Q3. Enable `EXERCISE=3`, which couples all the oscillators together, but makes the coupling strength between oscillators 1/2 very weak. How does the phase evolution of this system compare to the phase evolution from the previous configuration? Do the oscillators all synchronize by the end of the simulation? 
 
+The phase evolution of this system is similar to the previous configuration. However, we see a bit more noise. For example, at around 8-10 t, osc0 and osc2 starts to break away from osc1 and osc3 briefly. Further it also takes more time for the phase to converge. However, eventually, at the end of the simulation, the phases do converge. Regarding frequency, we also see more noise, but at the end the frequency does seem to eventually converge. 
+
 ----
 
 Q4. Enable `EXERCISE=4`, which couples oscillators 0-1, and 2-3 together and negatively couples oscillators 1-2 together. How does the phase evolve over time in this problem setting? Which oscillators synchronize? Which oscillators do not?
 
+For this simulation, osc0 and osc1 phases converge while osc2 and osc3 phases converge. However, each of their phases are like inverses of one another. As a result, osc0/1 and osc2/3 do not converge with one another with phase. They have the same pattern, but they are always off. However, for frequency, they do seem to still converge. 
 
 ### Part C: Frequency-Domain Oscillator-Based Computing with Non-idealities [1pt/question]
 
